@@ -27,6 +27,8 @@ cout << "\n_______________________________________________________";
 cout << "\n_______________________________________________________";
     cout << "_________________________________________\n" << endl;
   
+    _ShowCurrentUser();
+    _ShowCurrentDate();
 
 }
 
@@ -47,5 +49,12 @@ cout << "\n_______________________________________________________";
 
     }
 
+static void _ShowCurrentUser(){
+    cout<<"User: "<<CurrentUser.GetUserName()<<endl;
+}
+
+static void _ShowCurrentDate(){
+    cout<<"Date: "<< clsDate::DateToString(clsDate())<<endl;
+}
 
 };

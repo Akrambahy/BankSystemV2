@@ -16,10 +16,9 @@ int main()
     
     while (true)
     {
-        clsLoginScreen::ShowLoginScreen();
+        if(! clsLoginScreen::ShowLoginScreen()) break;
+        
         
     }
-
-
- return 0;
+return 0;
 }
