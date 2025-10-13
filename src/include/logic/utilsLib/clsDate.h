@@ -103,6 +103,27 @@ public:
 		return clsDate(Day, Month, Year);
 	}
 
+	static string GetSystemDateTimeString()
+	{
+		time_t t = time(0);
+		tm* now = localtime(&t);
+
+		short Day, Month, Year,Hour,Minute,Second;
+
+		Year = now->tm_year + 1900;
+		Month = now->tm_mon + 1;
+		Day = now->tm_mday;
+		Hour = now->tm_hour;
+		Minute = now->tm_min;
+		Second = now->tm_sec;
+
+		return (to_string(Day) + "/" + to_string(Month) + "/"
+			+ to_string(Year) + " - "
+			+ to_string(Hour) + ":" + to_string(Minute)
+			+ ":" + to_string(Second));
+
+	}
+
 	static bool IsValidDate(clsDate Date)
 	{
 
@@ -152,9 +173,6 @@ public:
 	static bool isLeapYear(short Year)
 	{
 
-		// if year is divisible by 4 AND not divisible by 100
-		// OR if year is divisible by 400
-		// then it is a leap year
 		return (Year % 4 == 0 && Year % 100 != 0) || (Year % 400 == 0);
 	}
 
@@ -540,13 +558,11 @@ public:
 
 	static int GetDifferenceInDays(clsDate Date1, clsDate Date2, bool IncludeEndDay = false)
 	{
-		// this will take care of negative diff
 		int Days = 0;
 		short SawpFlagValue = 1;
 
 		if (!IsDate1BeforeDate2(Date1, Date2))
 		{
-			// Swap Dates
 			SwapDates(Date1, Date2);
 			SawpFlagValue = -1;
 		}
@@ -805,9 +821,6 @@ public:
 		else
 			Date._Month--;
 
-		// last check day in date should not exceed max days in the current month
-		// example if date is 31/3/2022 decreasing one month should not be 31/2/2022, it should
-		// be 28/2/2022
 		short NumberOfDaysInCurrentMonth = NumberOfDaysInAMonth(Date._Month, Date._Year);
 		if (Date._Day > NumberOfDaysInCurrentMonth)
 		{

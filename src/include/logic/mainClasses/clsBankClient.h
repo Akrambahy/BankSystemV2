@@ -8,13 +8,25 @@
 
 using namespace std;
 
+ struct stTransferLogRecord
+    {
+        string DateTime;
+        string SourceAccountNumber;
+        string DestinationAccountNumber;
+        float Amount;
+        float srcBalanceAfter;
+        float destBalanceAfter;
+        string UserName;
+
+    };
+
 class clsBankClient : public clsPerson
 {
 	enum enMode
 	{
 		EmptyMode = 0,
 		UpdateMode = 1,
-		AddNewMode
+		AddNewMode=2
 	};
 	enMode _Mode;
 
@@ -36,6 +48,68 @@ class clsBankClient : public clsPerson
 		return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", 0);
 	}
 
+		static string _GetClientsFilePath()
+		{
+			vector<string> candidates = {
+				"src/include/data/Clients.txt",
+				"include/data/Clients.txt",
+				"data/Clients.txt",
+				"Clients.txt",
+				"./src/include/data/Clients.txt",
+				"./include/data/Clients.txt"
+			};
+
+			for (const string &p : candidates)
+			{
+				fstream f(p);
+				if (f.is_open())
+				{
+					f.close();
+					return p;
+				}
+			}
+
+			return string("src/include/data/Clients.txt");
+		}
+
+static string GetRegisterTransferLogFilePath()
+{
+    vector<filesystem::path> possiblePaths = {
+        filesystem::current_path() / "include" / "data" / "TransferLog.txt",
+        filesystem::current_path() / "src" / "include" / "data" / "TransferLog.txt",
+        "TransferLog.txt",
+        "src/TransferLog.txt",
+        "../src/include/data/TransferLog.txt",
+        "../../src/include/data/TransferLog.txt"};
+
+    for (const auto &path : possiblePaths)
+    {
+        if (filesystem::exists(path))
+        {
+            return path.string();
+        }
+    }
+
+    return (filesystem::current_path() / "include" / "data" / "TransferLog.txt").string();
+}
+
+static stTransferLogRecord _ConvertTransferLogLineToRecord(string Line, string Seperator = "#//#")
+    {
+        stTransferLogRecord TransferLogRecord;
+
+        vector <string> vTrnsferLogRecordLine = clsString::Split(Line, Seperator);
+        TransferLogRecord.DateTime = vTrnsferLogRecordLine[0];
+        TransferLogRecord.SourceAccountNumber = vTrnsferLogRecordLine[1];
+        TransferLogRecord.DestinationAccountNumber = vTrnsferLogRecordLine[2];
+        TransferLogRecord.Amount = stod(vTrnsferLogRecordLine[3]);
+        TransferLogRecord.srcBalanceAfter = stod(vTrnsferLogRecordLine[4]);
+        TransferLogRecord.destBalanceAfter = stod(vTrnsferLogRecordLine[5]);
+        TransferLogRecord.UserName = vTrnsferLogRecordLine[6];
+
+        return TransferLogRecord;
+
+    }
+
 	static string _ConvertClientObjectToLine(clsBankClient &Client, string Seperator = "#//#")
 	{
 		string stClientRecord = "";
@@ -50,59 +124,124 @@ class clsBankClient : public clsPerson
 
 		return stClientRecord;
 	}
+string _PrepareTransferLogRecord(float Amount,clsBankClient DestinationClient,
+                                     string UserName, string Seperator = "#//#")
+    {
+        string TransferLogRecord = "";
+        TransferLogRecord += clsDate::GetSystemDateTimeString() + Seperator;
+        TransferLogRecord += GetAccountNumber() + Seperator;
+        TransferLogRecord += DestinationClient.GetAccountNumber() + Seperator;
+        TransferLogRecord += to_string(Amount) + Seperator;
+        TransferLogRecord += to_string(GetAccountBalance()) + Seperator;
+        TransferLogRecord += to_string(DestinationClient.GetAccountBalance()) + Seperator;
+        TransferLogRecord += UserName;
+        return TransferLogRecord;
+    }
+	
+	void _RegisterTransferLog(float Amount, clsBankClient DestinationClient, string UserName)
+    {
+		string filePath=GetRegisterTransferLogFilePath();
+
+
+        string stDataLine = _PrepareTransferLogRecord( Amount,  DestinationClient,  UserName);
+
+        fstream MyFile;
+        MyFile.open(filePath, ios::out | ios::app);
+
+        if (MyFile.is_open())
+        {
+
+            MyFile << stDataLine << endl;
+
+            MyFile.close();
+        }
+
+    }
 
 	static vector<clsBankClient> _LoadClientsDataFromFile()
 	{
 		vector<clsBankClient> vClients;
 
+		string filePath = _GetClientsFilePath();
 		fstream MyFile;
-		MyFile.open("Clients.txt", ios::in);
+		MyFile.open(filePath, ios::in);
 
-		if (MyFile.is_open())
+		if (!MyFile.is_open())
 		{
-			string Line;
-			while (getline(MyFile, Line))
+			cerr << "\nWarning: Cannot open clients file for reading: " << filePath << "\n";
+			return vClients;
+		}
+
+		string Line;
+		while (getline(MyFile, Line))
+		{
+			if (Line.size() == 0)
+				continue;
+			try
 			{
 				clsBankClient Client = _ConvertLineToClientObject(Line);
 				vClients.push_back(Client);
 			}
-			MyFile.close();
+			catch (...) {
+				continue;
+			}
 		}
+		MyFile.close();
 		return vClients;
 	}
 
-	static void _SaveClientDataInFile(vector<clsBankClient> vClients)
+	static bool _SaveClientDataInFile(vector<clsBankClient> vClients)
 	{
-
+		string filePath = _GetClientsFilePath();
 		fstream MyFile;
-		MyFile.open("Clients.txt", ios::out);
+		MyFile.open(filePath, ios::out);
 
-		if (MyFile.is_open())
+		if (!MyFile.is_open())
+		{
+			cerr << "\nError: Cannot open clients file for writing: " << filePath << "\n";
+			return false;
+		}
+
+		try
 		{
 			string Line = "";
-			for (clsBankClient Client : vClients)
+			for (const clsBankClient &Client : vClients)
 			{
-				if (Client._MarkedForDelete == false)
+				if (!Client._MarkedForDelete)
 				{
-					Line = _ConvertClientObjectToLine(Client);
+					Line = _ConvertClientObjectToLine(const_cast<clsBankClient&>(Client));
 					MyFile << Line << endl;
+					if (MyFile.fail())
+					{
+						throw runtime_error("write failed");
+					}
 				}
 			}
 			MyFile.close();
+			return true;
+		}
+		catch (const exception &e)
+		{
+			cerr << "\nError saving clients file: " << e.what() << "\n";
+			MyFile.close();
+			return false;
 		}
 	}
-	static void _AddDataLineToFile(string DataLine)
+	static bool _AddDataLineToFile(string DataLine)
 	{
-
+		string filePath = _GetClientsFilePath();
 		fstream MyFile;
-		MyFile.open("Clients.txt", ios::app);
+		MyFile.open(filePath, ios::app);
 
-		if (MyFile.is_open())
+		if (!MyFile.is_open())
 		{
-			MyFile << DataLine << endl;
-
-			MyFile.close();
+			cerr << "\nError: Cannot open clients file for appending: " << filePath << "\n";
+			return false;
 		}
+
+		MyFile << DataLine << endl;
+		MyFile.close();
+		return true;
 	}
 
 	void _Update()
@@ -184,8 +323,10 @@ public:
 
 	static clsBankClient Find(string AccountNumber)
 	{
+				string filePath = _GetClientsFilePath();
+
 		fstream MyFile;
-		MyFile.open("Clients.txt", ios::in);
+		MyFile.open(filePath, ios::in);
 
 		if (MyFile.is_open())
 		{
@@ -206,8 +347,10 @@ public:
 
 	static clsBankClient Find(string AccountNumber, string PinCode)
 	{
+				string filePath = _GetClientsFilePath();
+
 		fstream MyFile;
-		MyFile.open("Clients.txt", ios::in);
+		MyFile.open(filePath, ios::in);
 
 		if (MyFile.is_open())
 		{
@@ -333,8 +476,53 @@ public:
 		}
 		else
 		{
-			_AccountBalance -= Amount;
+			_AccountBalance -= Amount;	
 			Save();
+			return true;
 		}
 	}
+
+	bool Transfer(clsBankClient &ToClient , float Amount , string UserName){
+		if(Amount>_AccountBalance){
+			cout<<"\nTransfer Failed : Insufficient Balance\n";
+			return false;
+		};
+		ToClient.Deposit(Amount);
+		Withdraw(Amount);
+
+		        _RegisterTransferLog(Amount, ToClient, UserName);
+		return true;
+
+	}
+	static  vector <stTransferLogRecord> GetTransfersLogList()
+    {
+		string filePath=GetRegisterTransferLogFilePath();
+        vector <stTransferLogRecord> vTransferLogRecord;
+
+        fstream MyFile;
+        MyFile.open(filePath, ios::in);//read Mode
+
+        if (MyFile.is_open())
+        {
+
+            string Line;
+
+            stTransferLogRecord TransferRecord;
+
+            while (getline(MyFile, Line))
+            {
+
+                TransferRecord = _ConvertTransferLogLineToRecord(Line);
+
+                vTransferLogRecord.push_back(TransferRecord);
+
+            }
+
+            MyFile.close();
+
+        }
+
+        return vTransferLogRecord;
+
+    }
 };

@@ -68,6 +68,26 @@ public:
         }
         }
     }
+    static string GetSystemDateTimeString()
+	{
+		time_t t = time(0);
+		tm* now = localtime(&t);
+
+		short Day, Month, Year,Hour,Minute,Second;
+
+		Year = now->tm_year + 1900;
+		Month = now->tm_mon + 1;
+		Day = now->tm_mday;
+		Hour = now->tm_hour;
+		Minute = now->tm_min;
+		Second = now->tm_sec;
+
+		return (to_string(Day) + "/" + to_string(Month) + "/"
+			+ to_string(Year) + " - "
+			+ to_string(Hour) + ":" + to_string(Minute)
+			+ ":" + to_string(Second));
+
+	}
 
     static string GenerateWord(enCharType CharType, short Length)
 
@@ -205,7 +225,7 @@ public:
         return t;
     }
 
-    static string EncryptText(string Text, short EncryptionKey)
+    static string EncryptText(string Text, short EncryptionKey=2)
     {
 
         for (int i = 0; i <= Text.length(); i++)
@@ -217,7 +237,7 @@ public:
         return Text;
     }
 
-    static string DecryptText(string Text, short EncryptionKey)
+    static string DecryptText(string Text, short EncryptionKey=2)
     {
 
         for (int i = 0; i <= Text.length(); i++)

@@ -2,8 +2,11 @@
 #include <iostream>
 #include "../main/clsScreen.h" 
 #include "../../logic/utilsLib/clsInputValidate.h"
+#include "../systemInfo/clsTransferLogScreen.h"
+
 #include "clsDepositScreen.h"
 #include "clsWithdrawScreen.h"
+#include "clsTransferScreen.h"
 #include "clsTotalBalancesScreen.h"
 #include <iomanip>
 
@@ -16,13 +19,16 @@ class clsTransactionsMenuScreen :protected clsScreen
 private:
     enum enTransactionsMenuOptions {
         eDeposit = 1, eWithdraw = 2,
-        eShowTotalBalance = 3, eShowMainMenu = 4
+        eShowTotalBalance = 3, 
+        eTransfer = 4,
+        eShowTransferLog = 5,
+        eShowMainMenu = 6
     };
 
     static short ReadTransactionsMenuOption()
     {
-        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 4]? ";
-        short Choice = clsInputValidate::ReadShortNumberBetween(1, 4, "Enter Number between 1 to 4? ");
+        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 6]? ";
+        short Choice = clsInputValidate::ReadShortNumberBetween(1, 6, "Enter Number between 1 to 6? ");
         return Choice;
     }
 
@@ -41,6 +47,14 @@ clsDepositClientScreen::ShowDepositClientScreen();
     static void _ShowTotalBalancesScreen()
     {
         clsTotalBalancesClientScreen::ShowTotalBalancesScreen();
+    }
+    static void _ShowTransferScreen()
+    {
+        clsTransferScreen::ShowTransferScreen();
+    }
+    static void _ShowTransferLogScreen()
+    {
+        clsTransferLogScreen::ShowTransferLogScreen();
     }
 
     static void _GoBackToTransactionsMenu()
@@ -75,6 +89,18 @@ clsDepositClientScreen::ShowDepositClientScreen();
             _GoBackToTransactionsMenu();
             break;
         }
+        case enTransactionsMenuOptions::eTransfer:
+        {
+            _ShowTransferScreen();
+            _GoBackToTransactionsMenu();
+            break;
+        }
+        case enTransactionsMenuOptions::eShowTransferLog:
+        {
+            _ShowTransferLogScreen();
+            _GoBackToTransactionsMenu();
+            break;
+        }
 
 
         case enTransactionsMenuOptions::eShowMainMenu:
@@ -106,7 +132,9 @@ public:
         cout << setw(37) << left << "" << "\t[1] Deposit.\n";
         cout << setw(37) << left << "" << "\t[2] Withdraw.\n";
         cout << setw(37) << left << "" << "\t[3] Total Balances.\n";
-        cout << setw(37) << left << "" << "\t[4] Main Menu.\n";
+        cout << setw(37) << left << "" << "\t[4] Transfer.\n";
+        cout << setw(37) << left << "" << "\t[5] Transfer Log.\n";
+        cout << setw(37) << left << "" << "\t[6] Main Menu.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
         _PerformTransactionsMenuOption((enTransactionsMenuOptions)ReadTransactionsMenuOption());
