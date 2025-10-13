@@ -73,7 +73,7 @@ Here are some screenshots that showcase the main features of the project 👇
 
 | 💰 Transaction Menu | 👨‍💼 Manage Users | 🧾 Register Log |
 |:--------------------:|:----------------:|:----------------:|
-| ![Transaction Menu](Demo/TransactionMenu.png) | ![Manage Users](Demo/ManageUsersMenu.png) | ![Register Log](Demo/RegisterMenu.png) |
+| ![Transaction Menu](Demo/TransactionMenu.png) | ![Manage Users](Demo/ManageUsersMenu.png) | ![Register Log](Demo/RegisterLog.png) |
 
 ---
 ## ⚙️ Technologies Used
