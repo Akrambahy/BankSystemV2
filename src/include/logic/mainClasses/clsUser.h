@@ -11,7 +11,6 @@
 
 using namespace std;
 
-
 static string GetUserDataFilePath()
 {
     filesystem::path basePath = filesystem::current_path();
@@ -38,14 +37,13 @@ static string GetLoginRegisterFilePath()
     return (filesystem::current_path() / "include" / "data" / "LoginRegister.txt").string();
 }
 
-    struct stLoginRegisterRecord
-    {
-        string DateTime;
-        string UserName;
-        string Password;
-        int Permissions;
-
-    };
+struct stLoginRegisterRecord
+{
+    string DateTime;
+    string UserName;
+    string Password;
+    int Permissions;
+};
 class clsUser : public clsPerson
 {
 private:
@@ -55,34 +53,33 @@ private:
         UpdateMode = 1,
         AddNewMode = 2
     };
+
     enMode _Mode;
     string _UserName;
     string _Password;
     int _Permissions;
 
     bool _MarkedForDelete = false;
-    
-    static stLoginRegisterRecord  _ConvertLoginRegisterLineToRecord(string Line, string Seperator = "#//#")
+
+    static stLoginRegisterRecord _ConvertLoginRegisterLineToRecord(string Line, string Seperator = "#//#")
     {
         stLoginRegisterRecord LoginRegisterRecord;
 
-
-        vector <string> LoginRegisterDataLine = clsString::Split(Line, Seperator);
+        vector<string> LoginRegisterDataLine = clsString::Split(Line, Seperator);
         LoginRegisterRecord.DateTime = LoginRegisterDataLine[0];
         LoginRegisterRecord.UserName = LoginRegisterDataLine[1];
         LoginRegisterRecord.Password = LoginRegisterDataLine[2];
         LoginRegisterRecord.Permissions = stoi(LoginRegisterDataLine[3]);
 
         return LoginRegisterRecord;
-
     };
 
-string _PrepareLogInRecord( string Seperator = "#//#")
+    string _PrepareLogInRecord(string Seperator = "#//#")
     {
         string LoginRecord = "";
         LoginRecord += clsDate::GetSystemDateTimeString() + Seperator;
         LoginRecord += _UserName + Seperator;
-        LoginRecord +=clsUtil::EncryptText( _Password ) + Seperator;
+        LoginRecord += clsUtil::EncryptText(_Password) + Seperator;
         LoginRecord += to_string(_Permissions);
         return LoginRecord;
     }
@@ -96,7 +93,6 @@ string _PrepareLogInRecord( string Seperator = "#//#")
                        vUserData[3], vUserData[4], clsUtil::DecryptText(vUserData[5]), stoi(vUserData[6]));
     }
 
-
     static string _ConvertUserObjectToLine(clsUser User, string Seperator = "#//#")
     {
 
@@ -106,7 +102,7 @@ string _PrepareLogInRecord( string Seperator = "#//#")
         UserRecord += User.GetEmail() + Seperator;
         UserRecord += User.GetPhone() + Seperator;
         UserRecord += User.GetUserName() + Seperator;
-        UserRecord +=clsUtil::EncryptText( User.GetPassword())+ Seperator;
+        UserRecord += clsUtil::EncryptText(User.GetPassword()) + Seperator;
         UserRecord += to_string(User.GetPermissions());
 
         return UserRecord;
@@ -145,7 +141,7 @@ string _PrepareLogInRecord( string Seperator = "#//#")
 
     static void _SaveUsersDataToFile(vector<clsUser> vUsers)
     {
-        string filePath=GetUserDataFilePath();
+        string filePath = GetUserDataFilePath();
         fstream MyFile;
         MyFile.open(filePath, ios::out);
 
@@ -192,7 +188,7 @@ string _PrepareLogInRecord( string Seperator = "#//#")
 
     void _AddDataLineToFile(string stDataLine)
     {
-        string filePath=GetUserDataFilePath();
+        string filePath = GetUserDataFilePath();
         fstream MyFile;
         MyFile.open(filePath, ios::out | ios::app);
 
@@ -211,8 +207,6 @@ string _PrepareLogInRecord( string Seperator = "#//#")
     }
 
 public:
-
-
     clsUser(enMode Mode, string FirstName, string LastName,
             string Email, string Phone, string UserName, string Password,
             int Permissions) : clsPerson(FirstName, LastName, Email, Phone)
@@ -233,10 +227,8 @@ public:
         pFindClient = 16,
         pTranactions = 32,
         pManageUsers = 64,
-        pShowLogInRegister= 128
+        pShowLogInRegister = 128
     };
-    
-
 
     bool IsEmpty()
     {
@@ -257,7 +249,6 @@ public:
     {
         _UserName = UserName;
     }
-
 
     void SetPassword(string Password)
     {
@@ -335,7 +326,6 @@ public:
         }
         return _GetEmptyUserObject();
     }
-    
 
     enum enSaveResults
     {
@@ -456,38 +446,34 @@ public:
         }
     }
 
-    static  vector <stLoginRegisterRecord> GetLoginRegisterList()
-     {
-         vector <stLoginRegisterRecord> vLoginRegisterRecord;
-    string filePath = GetLoginRegisterFilePath();
+    static vector<stLoginRegisterRecord> GetLoginRegisterList()
+    {
+        vector<stLoginRegisterRecord> vLoginRegisterRecord;
+        string filePath = GetLoginRegisterFilePath();
 
         filesystem::path p = filesystem::path(filePath); // to Fix Registreing Path
         filesystem::create_directories(p.parent_path());
 
+        fstream MyFile(filePath, ios::in);
 
-         fstream MyFile(filePath, ios::in);
+        if (MyFile.is_open())
+        {
 
-         if (MyFile.is_open())
-         {
+            string Line;
 
-             string Line;
+            stLoginRegisterRecord LoginRegisterRecord;
 
-             stLoginRegisterRecord LoginRegisterRecord;
+            while (getline(MyFile, Line))
+            {
 
-             while (getline(MyFile, Line))
-             {
+                LoginRegisterRecord = _ConvertLoginRegisterLineToRecord(Line);
 
-                 LoginRegisterRecord = _ConvertLoginRegisterLineToRecord(Line);
+                vLoginRegisterRecord.push_back(LoginRegisterRecord);
+            }
 
-                 vLoginRegisterRecord.push_back(LoginRegisterRecord);
+            MyFile.close();
+        }
 
-             }
-
-             MyFile.close();
-
-         }
-
-         return vLoginRegisterRecord;
-
-     }
+        return vLoginRegisterRecord;
+    }
 };

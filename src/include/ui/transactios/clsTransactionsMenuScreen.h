@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include "../main/clsScreen.h" 
+#include "../main/clsScreen.h"
 #include "../../logic/utilsLib/clsInputValidate.h"
 #include "../systemInfo/clsTransferLogScreen.h"
 
@@ -12,14 +12,15 @@
 
 using namespace std;
 
-class clsTransactionsMenuScreen :protected clsScreen
+class clsTransactionsMenuScreen : protected clsScreen
 {
 
-
 private:
-    enum enTransactionsMenuOptions {
-        eDeposit = 1, eWithdraw = 2,
-        eShowTotalBalance = 3, 
+    enum enTransactionsMenuOptions
+    {
+        eDeposit = 1,
+        eWithdraw = 2,
+        eShowTotalBalance = 3,
         eTransfer = 4,
         eShowTransferLog = 5,
         eShowMainMenu = 6
@@ -32,16 +33,14 @@ private:
         return Choice;
     }
 
-
     static void _ShowDepositScreen()
     {
-clsDepositClientScreen::ShowDepositClientScreen();
+        clsDepositClientScreen::ShowDepositClientScreen();
     }
 
     static void _ShowWithdrawScreen()
     {
         clsWithdrawClientScreen::ShowWithdrawClientScreen();
-
     }
 
     static void _ShowTotalBalancesScreen()
@@ -62,7 +61,6 @@ clsDepositClientScreen::ShowDepositClientScreen();
         cout << "\n\nPress any key to go back to Transactions Menue...";
         system("pause>0");
         ShowTransactionsMenuScreen();
-
     }
 
     static void _PerformTransactionsMenuOption(enTransactionsMenuOptions TransactionsMenuOption)
@@ -102,27 +100,20 @@ clsDepositClientScreen::ShowDepositClientScreen();
             break;
         }
 
-
         case enTransactionsMenuOptions::eShowMainMenu:
         {
-            //do nothing here the main screen will handle it :-) ;
+            // do nothing here the main screen will handle it :-) ;
         }
         }
-
-
     }
 
-
-
 public:
-
-
     static void ShowTransactionsMenuScreen()
     {
-        if(! CheckAccessRights(clsUser::enPermissions::pTranactions))
-       {
-        return ;
-       }
+        if (!CheckAccessRights(clsUser::enPermissions::pTranactions))
+        {
+            return;
+        }
 
         _DrawScreenHeader("\t  Transactions Screen");
 
@@ -139,5 +130,4 @@ public:
 
         _PerformTransactionsMenuOption((enTransactionsMenuOptions)ReadTransactionsMenuOption());
     }
-
 };

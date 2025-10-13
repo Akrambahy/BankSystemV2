@@ -69,25 +69,21 @@ public:
         }
     }
     static string GetSystemDateTimeString()
-	{
-		time_t t = time(0);
-		tm* now = localtime(&t);
+    {
+        time_t t = time(0);
+        tm *now = localtime(&t);
 
-		short Day, Month, Year,Hour,Minute,Second;
+        short Day, Month, Year, Hour, Minute, Second;
 
-		Year = now->tm_year + 1900;
-		Month = now->tm_mon + 1;
-		Day = now->tm_mday;
-		Hour = now->tm_hour;
-		Minute = now->tm_min;
-		Second = now->tm_sec;
+        Year = now->tm_year + 1900;
+        Month = now->tm_mon + 1;
+        Day = now->tm_mday;
+        Hour = now->tm_hour;
+        Minute = now->tm_min;
+        Second = now->tm_sec;
 
-		return (to_string(Day) + "/" + to_string(Month) + "/"
-			+ to_string(Year) + " - "
-			+ to_string(Hour) + ":" + to_string(Minute)
-			+ ":" + to_string(Second));
-
-	}
+        return (to_string(Day) + "/" + to_string(Month) + "/" + to_string(Year) + " - " + to_string(Hour) + ":" + to_string(Minute) + ":" + to_string(Second));
+    }
 
     static string GenerateWord(enCharType CharType, short Length)
 
@@ -225,7 +221,7 @@ public:
         return t;
     }
 
-    static string EncryptText(string Text, short EncryptionKey=2)
+    static string EncryptText(string Text, short EncryptionKey = 2)
     {
 
         for (int i = 0; i <= Text.length(); i++)
@@ -237,7 +233,7 @@ public:
         return Text;
     }
 
-    static string DecryptText(string Text, short EncryptionKey=2)
+    static string DecryptText(string Text, short EncryptionKey = 2)
     {
 
         for (int i = 0; i <= Text.length(); i++)
@@ -249,68 +245,65 @@ public:
     }
 
     static string NumberToText(int Number)
-   {
+    {
 
-       if (Number == 0)
-       {
-           return "";
-       }
+        if (Number == 0)
+        {
+            return "";
+        }
 
-       if (Number >= 1 && Number <= 19)
-       {
-           string arr[] = { "", "One","Two","Three","Four","Five","Six","Seven",
-       "Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen",
-         "Fifteen","Sixteen","Seventeen","Eighteen","Nineteen" };
+        if (Number >= 1 && Number <= 19)
+        {
+            string arr[] = {"", "One", "Two", "Three", "Four", "Five", "Six", "Seven",
+                            "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen",
+                            "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"};
 
-           return  arr[Number] + " ";
+            return arr[Number] + " ";
+        }
 
-       }
+        if (Number >= 20 && Number <= 99)
+        {
+            string arr[] = {"", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"};
+            return arr[Number / 10] + " " + NumberToText(Number % 10);
+        }
 
-       if (Number >= 20 && Number <= 99)
-       {
-           string arr[] = { "","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety" };
-           return  arr[Number / 10] + " " + NumberToText(Number % 10);
-       }
+        if (Number >= 100 && Number <= 199)
+        {
+            return "One Hundred " + NumberToText(Number % 100);
+        }
 
-       if (Number >= 100 && Number <= 199)
-       {
-           return  "One Hundred " + NumberToText(Number % 100);
-       }
+        if (Number >= 200 && Number <= 999)
+        {
+            return NumberToText(Number / 100) + "Hundreds " + NumberToText(Number % 100);
+        }
 
-       if (Number >= 200 && Number <= 999)
-       {
-           return   NumberToText(Number / 100) + "Hundreds " + NumberToText(Number % 100);
-       }
+        if (Number >= 1000 && Number <= 1999)
+        {
+            return "One Thousand " + NumberToText(Number % 1000);
+        }
 
-       if (Number >= 1000 && Number <= 1999)
-       {
-           return  "One Thousand " + NumberToText(Number % 1000);
-       }
+        if (Number >= 2000 && Number <= 999999)
+        {
+            return NumberToText(Number / 1000) + "Thousands " + NumberToText(Number % 1000);
+        }
 
-       if (Number >= 2000 && Number <= 999999)
-       {
-           return   NumberToText(Number / 1000) + "Thousands " + NumberToText(Number % 1000);
-       }
+        if (Number >= 1000000 && Number <= 1999999)
+        {
+            return "One Million " + NumberToText(Number % 1000000);
+        }
 
-       if (Number >= 1000000 && Number <= 1999999)
-       {
-           return  "One Million " + NumberToText(Number % 1000000);
-       }
+        if (Number >= 2000000 && Number <= 999999999)
+        {
+            return NumberToText(Number / 1000000) + "Millions " + NumberToText(Number % 1000000);
+        }
 
-       if (Number >= 2000000 && Number <= 999999999)
-       {
-           return   NumberToText(Number / 1000000) + "Millions " + NumberToText(Number % 1000000);
-       }
-
-       if (Number >= 1000000000 && Number <= 1999999999)
-       {
-           return  "One Billion " + NumberToText(Number % 1000000000);
-       }
-       else
-       {
-           return   NumberToText(Number / 1000000000) + "Billions " + NumberToText(Number % 1000000000);
-       }
-
-
-   }
+        if (Number >= 1000000000 && Number <= 1999999999)
+        {
+            return "One Billion " + NumberToText(Number % 1000000000);
+        }
+        else
+        {
+            return NumberToText(Number / 1000000000) + "Billions " + NumberToText(Number % 1000000000);
+        }
+    }
 };

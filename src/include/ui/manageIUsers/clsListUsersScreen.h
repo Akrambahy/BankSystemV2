@@ -5,7 +5,7 @@
 #include "../../logic/mainClasses/clsUser.h"
 #include <iomanip>
 
-class clsListUsersScreen :protected clsScreen
+class clsListUsersScreen : protected clsScreen
 {
 
 private:
@@ -18,14 +18,12 @@ private:
         cout << "| " << setw(20) << left << User.GetEmail();
         cout << "| " << setw(10) << left << string(User.GetPassword().length(), '*');
         cout << "| " << setw(12) << left << User.GetPermissions();
-
     }
 
 public:
-
     static void ShowUsersList()
     {
-        vector <clsUser> vUsers = clsUser::GetUsersList();
+        vector<clsUser> vUsers = clsUser::GetUsersList();
 
         string Title = "\t  User List Screen";
         string SubTitle = "\t    (" + to_string(vUsers.size()) + ") User(s).";
@@ -33,7 +31,8 @@ public:
         _DrawScreenHeader(Title, SubTitle);
 
         cout << setw(8) << left << "" << "\n\t_______________________________________________________";
-        cout << "______________________________________________\n" << endl;
+        cout << "______________________________________________\n"
+             << endl;
 
         cout << setw(8) << left << "" << "| " << left << setw(12) << "UserName";
         cout << "| " << left << setw(25) << "Full Name";
@@ -42,7 +41,8 @@ public:
         cout << "| " << left << setw(10) << "Password";
         cout << "| " << left << setw(12) << "Permissions";
         cout << setw(8) << left << "" << "\n\t_______________________________________________________";
-        cout << "______________________________________________\n" << endl;
+        cout << "______________________________________________\n"
+             << endl;
 
         if (vUsers.size() == 0)
             cout << "\t\t\t\tNo Users Available In the System!";
@@ -56,7 +56,7 @@ public:
             }
 
         cout << setw(8) << left << "" << "\n\t_______________________________________________________";
-        cout << "______________________________________________\n" << endl;
+        cout << "______________________________________________\n"
+             << endl;
     }
-
 };

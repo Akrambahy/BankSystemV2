@@ -5,7 +5,7 @@
 #include "../../logic/mainClasses/clsUser.h"
 #include "../../logic/utilsLib/clsInputValidate.h"
 
-class clsFindUserScreen :protected clsScreen
+class clsFindUserScreen : protected clsScreen
 {
 
 private:
@@ -22,11 +22,9 @@ private:
         cout << "\nPassword    : " << User.GetPassword();
         cout << "\nPermissions : " << User.GetPermissions();
         cout << "\n___________________\n";
-
     }
 
 public:
-
     static void ShowFindUserScreen()
     {
 
@@ -53,7 +51,5 @@ public:
         }
 
         _PrintUser(User1);
-
     }
-
 };

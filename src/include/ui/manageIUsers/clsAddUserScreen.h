@@ -9,26 +9,25 @@
 class clsAddNewUserScreen : protected clsScreen
 {
 private:
-
-    static void _ReadUserInfo(clsUser& User)
+    static void _ReadUserInfo(clsUser &User)
     {
         cout << "\nEnter FirstName: ";
-        User.SetFirstName( clsInputValidate::ReadString());
+        User.SetFirstName(clsInputValidate::ReadString());
 
         cout << "\nEnter LastName: ";
-        User.SetLastName(clsInputValidate::ReadString()) ;
+        User.SetLastName(clsInputValidate::ReadString());
 
         cout << "\nEnter Email: ";
-        User.SetEmail(clsInputValidate::ReadString()) ;
+        User.SetEmail(clsInputValidate::ReadString());
 
         cout << "\nEnter Phone: ";
-        User.SetPhone(clsInputValidate::ReadString()) ;
+        User.SetPhone(clsInputValidate::ReadString());
 
         cout << "\nEnter Password: ";
-        User.SetPassword(clsInputValidate::ReadString()) ;
+        User.SetPassword(clsInputValidate::ReadString());
 
         cout << "\nEnter Permission: ";
-        User.SetPermissions( _ReadPermissionsToSet());
+        User.SetPermissions(_ReadPermissionsToSet());
     }
 
     static void _PrintUser(clsUser User)
@@ -44,7 +43,6 @@ private:
         cout << "\nPassword    : " << User.GetPassword();
         cout << "\nPermissions : " << User.GetPermissions();
         cout << "\n___________________\n";
-
     }
 
     static int _ReadPermissionsToSet()
@@ -52,7 +50,6 @@ private:
 
         int Permissions = 0;
         char Answer = 'n';
-
 
         cout << "\nDo you want to give full access? y/n? ";
         cin >> Answer;
@@ -67,7 +64,6 @@ private:
         cin >> Answer;
         if (Answer == 'y' || Answer == 'Y')
         {
-
 
             Permissions += clsUser::enPermissions::pListClients;
         }
@@ -121,11 +117,9 @@ private:
         }
 
         return Permissions;
-
     }
 
 public:
-
     static void ShowAddNewUserScreen()
     {
 
@@ -151,7 +145,7 @@ public:
 
         switch (SaveResult)
         {
-        case  clsUser::enSaveResults::svSucceeded:
+        case clsUser::enSaveResults::svSucceeded:
         {
             cout << "\nUser Addeded Successfully :-)\n";
             _PrintUser(NewUser);
@@ -161,17 +155,12 @@ public:
         {
             cout << "\nError User was not saved because it's Empty";
             break;
-
         }
         case clsUser::enSaveResults::svFaildUserExists:
         {
             cout << "\nError User was not saved because UserName is used!\n";
             break;
-
         }
         }
     }
-
-
-
 };

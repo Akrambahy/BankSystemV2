@@ -11,7 +11,6 @@ class clsWithdrawClientScreen : protected clsScreen
 {
 
 private:
-
     static void _PrintClient(clsBankClient Client)
     {
         cout << "\nClient Card:";
@@ -30,7 +29,7 @@ private:
 public:
     static void ShowWithdrawClientScreen()
     {
-      _DrawScreenHeader("Withdraw Client Screen");
+        _DrawScreenHeader("Withdraw Client Screen");
 
         string AccountNumber = "";
 
@@ -48,7 +47,8 @@ public:
         _PrintClient(Client1);
 
         double Amount = 0;
-        do {
+        do
+        {
             cout << "\nPlease enter withdrawal amount? (must be positive and less than balance) ";
             Amount = clsInputValidate::ReadDblNumber();
             if (Amount <= 0)
@@ -66,7 +66,6 @@ public:
             Client1.Withdraw(Amount);
             cout << "\nAmount Withdraw Successfully.\n";
             cout << "\nNew Balance Is: " << Client1.GetAccountBalance();
-
         }
         else
         {

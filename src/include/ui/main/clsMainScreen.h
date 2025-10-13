@@ -71,15 +71,16 @@ private:
         clsTransactionsMenuScreen::ShowTransactionsMenuScreen();
     }
     static void _ShowManageUsersScreen()
-    {clsManageUsersScreen::ShowManageUsersMenu();
+    {
+        clsManageUsersScreen::ShowManageUsersMenu();
     }
     static void _ShowLoginRegisterScreen()
     {
-    clsLoginRegisterScreen::ShowLoginRegisterScreen();
+        clsLoginRegisterScreen::ShowLoginRegisterScreen();
     }
     static void _Logout()
     {
-        CurrentUser=clsUser::Find("","");
+        CurrentUser = clsUser::Find("", "");
     }
 
     static void _PerformMainMenuOption(enMainMenuOptions MainMenuOption)

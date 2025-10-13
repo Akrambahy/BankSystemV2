@@ -33,7 +33,7 @@ private:
         Client.SetAccountBalance(clsInputValidate::ReadFloatNumber());
     }
 
-     static void _PrintClient(clsBankClient Client)
+    static void _PrintClient(clsBankClient Client)
     {
         cout << "\nClient Card:";
         cout << "\n___________________";
@@ -46,57 +46,54 @@ private:
         cout << "\nPassword    : " << Client.GetPinCode();
         cout << "\nBalance     : " << Client.GetAccountBalance();
         cout << "\n___________________\n";
-
     }
-
 
 public:
- static  void ShowUpdateClientScreen(){
-    if(! CheckAccessRights(clsUser::enPermissions::pUpdateClients))
-       {
-        return ;
-       }
-clsScreen::_DrawScreenHeader("Update Client Screen");
-
-string AccountNumber="";
-
-cout<<"\nPlease Enter Client Account Number :";
-
-AccountNumber=clsInputValidate::ReadString();
-
-while (!clsBankClient::IsClientExist(AccountNumber))
-{
-cout<<"Client With Account Number "<<AccountNumber<<"Is Not Exist Enter Another One : ";
-AccountNumber=clsInputValidate::ReadString();
-}
-
-clsBankClient Client1=clsBankClient::Find(AccountNumber);
-_PrintClient(Client1);
-
-cout<<"\n\nUpdate Client Info : ";
-cout<<"\n-------------------------\n";
-
-_ReadClientInfo(Client1);
-
-clsBankClient::enSaveResults SaveResult;
-SaveResult = Client1.Save();
-
-switch (SaveResult)
+    static void ShowUpdateClientScreen()
     {
-    case  clsBankClient::enSaveResults::svSucceeded:
-    {
-        cout << "\nAccount Updated Successfully \n";
-_PrintClient(Client1);
+        if (!CheckAccessRights(clsUser::enPermissions::pUpdateClients))
+        {
+            return;
+        }
+        clsScreen::_DrawScreenHeader("Update Client Screen");
 
-        break;
+        string AccountNumber = "";
+
+        cout << "\nPlease Enter Client Account Number :";
+
+        AccountNumber = clsInputValidate::ReadString();
+
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "Client With Account Number " << AccountNumber << "Is Not Exist Enter Another One : ";
+            AccountNumber = clsInputValidate::ReadString();
+        }
+
+        clsBankClient Client1 = clsBankClient::Find(AccountNumber);
+        _PrintClient(Client1);
+
+        cout << "\n\nUpdate Client Info : ";
+        cout << "\n-------------------------\n";
+
+        _ReadClientInfo(Client1);
+
+        clsBankClient::enSaveResults SaveResult;
+        SaveResult = Client1.Save();
+
+        switch (SaveResult)
+        {
+        case clsBankClient::enSaveResults::svSucceeded:
+        {
+            cout << "\nAccount Updated Successfully \n";
+            _PrintClient(Client1);
+
+            break;
+        }
+        case clsBankClient::enSaveResults::svFaildEmptyObject:
+        {
+            cout << "\nError account was not saved because it's Empty";
+            break;
+        }
+        }
     }
-    case clsBankClient::enSaveResults::svFaildEmptyObject:
-    {
-        cout << "\nError account was not saved because it's Empty";
-        break;
-
-    }
-}
-
-}
 };

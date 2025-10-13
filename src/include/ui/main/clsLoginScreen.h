@@ -45,7 +45,7 @@ private:
             LoginFaild = CurrentUser.IsEmpty();
 
         } while (LoginFaild);
-       CurrentUser.RegisterLogIn();
+        CurrentUser.RegisterLogIn();
         clsMainScreen::ShowMainMenu();
         return true;
     }

@@ -3,4 +3,4 @@
 #include <iostream>
 #include "../../logic/mainClasses/clsUser.h"
 
-clsUser CurrentUser=clsUser::Find("","");
+clsUser CurrentUser = clsUser::Find("", "");

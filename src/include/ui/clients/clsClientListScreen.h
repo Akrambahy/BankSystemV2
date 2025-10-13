@@ -10,7 +10,7 @@
 class clsShowClientListScreen : protected clsScreen
 {
 private:
- static   void _PrintClientRecordLine(clsBankClient Client)
+    static void _PrintClientRecordLine(clsBankClient Client)
     {
 
         cout << "| " << setw(15) << left << Client.GetAccountNumber();
@@ -22,20 +22,21 @@ private:
     }
 
 public:
-static    void ShowClientsList()
+    static void ShowClientsList()
     {
-        if(! CheckAccessRights(clsUser::enPermissions::pListClients))
-       {
-        return ;
-       }
+        if (!CheckAccessRights(clsUser::enPermissions::pListClients))
+        {
+            return;
+        }
 
         vector<clsBankClient> vClients = clsBankClient::GetClientsList();
         string Title = "\t  Client List Screen";
         string SubTitle = "\t    (" + to_string(vClients.size()) + ") Client(s).";
-        _DrawScreenHeader(Title,SubTitle);
+        _DrawScreenHeader(Title, SubTitle);
 
         cout << "\n_______________________________________________________";
-        cout << "_________________________________________\n"  << endl;
+        cout << "_________________________________________\n"
+             << endl;
         cout << "| " << left << setw(15) << "Account Number";
         cout << "| " << left << setw(20) << "Client Name";
         cout << "| " << left << setw(12) << "Phone";

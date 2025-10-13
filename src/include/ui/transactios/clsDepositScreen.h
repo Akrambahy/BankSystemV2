@@ -11,7 +11,6 @@ class clsDepositClientScreen : protected clsScreen
 {
 
 private:
-
     static void _PrintClient(clsBankClient Client)
     {
         cout << "\nClient Card:";
@@ -30,7 +29,7 @@ private:
 public:
     static void ShowDepositClientScreen()
     {
-      _DrawScreenHeader("Deposit Client Screen");
+        _DrawScreenHeader("Deposit Client Screen");
 
         string AccountNumber = "";
 
@@ -48,7 +47,8 @@ public:
         _PrintClient(Client1);
 
         double Amount = 0;
-        do {
+        do
+        {
             cout << "\nPlease enter deposit amount? (must be positive) ";
             Amount = clsInputValidate::ReadDblNumber();
             if (Amount <= 0)
@@ -64,7 +64,6 @@ public:
             Client1.Deposit(Amount);
             cout << "\nAmount Deposited Successfully.\n";
             cout << "\nNew Balance Is: " << Client1.GetAccountBalance();
-
         }
         else
         {

@@ -8,7 +8,7 @@
 #include "../main/clsScreen.h"
 #include "../../logic/utilsLib/clsInputValidate.h"
 
-class clsTransferScreen :protected clsScreen
+class clsTransferScreen : protected clsScreen
 {
 
 private:
@@ -20,10 +20,9 @@ private:
         cout << "\nAccount Number : " << Client.GetAccountNumber();
         cout << "\nBalance     : " << Client.GetAccountBalance();
         cout << "\n___________________\n";
-
     }
 
-   static string _ReadAccountNumber(string TransferMassage)
+    static string _ReadAccountNumber(string TransferMassage)
     {
         string AccountNumber;
         cout << TransferMassage;
@@ -36,27 +35,26 @@ private:
         return AccountNumber;
     }
 
-   static float ReadAmount(clsBankClient SourceClient)
-   {
-       float Amount;
+    static float ReadAmount(clsBankClient SourceClient)
+    {
+        float Amount;
 
-       cout << "\nEnter Transfer Amount? ";
+        cout << "\nEnter Transfer Amount? ";
 
-       Amount = clsInputValidate::ReadFloatNumber();
+        Amount = clsInputValidate::ReadFloatNumber();
 
-       while (Amount > SourceClient.GetAccountBalance())
-       {
-           cout << "\nAmount Exceeds the available Balance, Enter another Amount ? ";
-           Amount = clsInputValidate::ReadFloatNumber();
-       }
-       return Amount;
-   }
+        while (Amount > SourceClient.GetAccountBalance())
+        {
+            cout << "\nAmount Exceeds the available Balance, Enter another Amount ? ";
+            Amount = clsInputValidate::ReadFloatNumber();
+        }
+        return Amount;
+    }
 
 public:
-
-   static void ShowTransferScreen()
+    static void ShowTransferScreen()
     {
-      
+
         _DrawScreenHeader("\tTransfer Screen");
 
         clsBankClient SourceClient = clsBankClient::Find(_ReadAccountNumber("\nPlease Enter Source Account Number: "));
@@ -69,7 +67,6 @@ public:
 
         float Amount = ReadAmount(SourceClient);
 
-        
         cout << "\nAre you sure you want to perform this operation? y/n? ";
         char Answer = 'n';
         cin >> Answer;
@@ -87,8 +84,5 @@ public:
 
         _PrintClient(SourceClient);
         _PrintClient(DestinationClient);
-
-
     }
-
 };

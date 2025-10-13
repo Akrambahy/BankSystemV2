@@ -33,7 +33,7 @@ private:
         Client.SetAccountBalance(clsInputValidate::ReadFloatNumber());
     }
 
-     static void _PrintClient(clsBankClient Client)
+    static void _PrintClient(clsBankClient Client)
     {
         cout << "\nClient Card:";
         cout << "\n___________________";
@@ -46,17 +46,15 @@ private:
         cout << "\nPassword    : " << Client.GetPinCode();
         cout << "\nBalance     : " << Client.GetAccountBalance();
         cout << "\n___________________\n";
-
     }
 
-
 public:
- static  void AddNewClient()
+    static void AddNewClient()
     {
-       if(! CheckAccessRights(clsUser::enPermissions::pAddNewClient))
-       {
-        return ;
-       }
+        if (!CheckAccessRights(clsUser::enPermissions::pAddNewClient))
+        {
+            return;
+        }
         clsScreen::_DrawScreenHeader("Add New Client");
 
         string AccountNumber = "";

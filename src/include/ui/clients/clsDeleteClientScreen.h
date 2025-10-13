@@ -11,7 +11,6 @@ class clsDeleteClientScreen : protected clsScreen
 {
 
 private:
-
     static void _PrintClient(clsBankClient Client)
     {
         cout << "\nClient Card:";
@@ -30,11 +29,11 @@ private:
 public:
     static void ShowDeleteClientScreen()
     {
-        if(! CheckAccessRights(clsUser::enPermissions::pDeleteClient))
-       {
-        return ;
-       }
-      _DrawScreenHeader("Delete Client Screen");
+        if (!CheckAccessRights(clsUser::enPermissions::pDeleteClient))
+        {
+            return;
+        }
+        _DrawScreenHeader("Delete Client Screen");
 
         string AccountNumber = "";
 
@@ -53,7 +52,7 @@ public:
 
         cout << "\nAre You Sure You Want TO Delete This Client Y/N ?";
         char Answer = 'n';
-        cin>>Answer;
+        cin >> Answer;
 
         if (Answer == 'Y' || Answer == 'y')
         {

@@ -5,7 +5,7 @@
 #include "../../logic/mainClasses/clsUser.h"
 #include "../../logic/utilsLib/clsInputValidate.h"
 
-class clsDeleteUserScreen :protected clsScreen
+class clsDeleteUserScreen : protected clsScreen
 {
 
 private:
@@ -22,7 +22,6 @@ private:
         cout << "\nPassword    : " << User.GetPassword();
         cout << "\nPermissions : " << User.GetPermissions();
         cout << "\n___________________\n";
-
     }
 
 public:
@@ -63,5 +62,4 @@ public:
             }
         }
     }
-
 };

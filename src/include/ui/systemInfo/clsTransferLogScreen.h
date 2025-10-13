@@ -5,13 +5,10 @@
 #include "../../logic/mainClasses/clsBankClient.h"
 #include <iomanip>
 
-
-
-class clsTransferLogScreen :protected clsScreen
+class clsTransferLogScreen : protected clsScreen
 {
 
 private:
-
     static void PrintTransferLogRecordLine(stTransferLogRecord TransferLogRecord)
     {
 
@@ -22,17 +19,13 @@ private:
         cout << "| " << setw(10) << left << TransferLogRecord.srcBalanceAfter;
         cout << "| " << setw(10) << left << TransferLogRecord.destBalanceAfter;
         cout << "| " << setw(8) << left << TransferLogRecord.UserName;
-
-      
     }
 
 public:
-
     static void ShowTransferLogScreen()
     {
 
-
-        vector <stTransferLogRecord> vTransferLogRecord = clsBankClient::GetTransfersLogList();
+        vector<stTransferLogRecord> vTransferLogRecord = clsBankClient::GetTransfersLogList();
 
         string Title = "\tTransfer Log List Screen";
         string SubTitle = "\t    (" + to_string(vTransferLogRecord.size()) + ") Record(s).";
@@ -40,7 +33,8 @@ public:
         _DrawScreenHeader(Title, SubTitle);
 
         cout << setw(8) << left << "" << "\n\t_______________________________________________________";
-        cout << "_________________________________________\n" << endl;
+        cout << "_________________________________________\n"
+             << endl;
 
         cout << setw(8) << left << "" << "| " << left << setw(23) << "Date/Time";
         cout << "| " << left << setw(8) << "s.Acct";
@@ -51,7 +45,8 @@ public:
         cout << "| " << left << setw(8) << "User";
 
         cout << setw(8) << left << "" << "\n\t_______________________________________________________";
-        cout << "_________________________________________\n" << endl;
+        cout << "_________________________________________\n"
+             << endl;
 
         if (vTransferLogRecord.size() == 0)
             cout << "\t\t\t\tNo Transfers Available In the System!";
@@ -65,8 +60,7 @@ public:
             }
 
         cout << setw(8) << left << "" << "\n\t_______________________________________________________";
-        cout << "_________________________________________\n" << endl;
-
+        cout << "_________________________________________\n"
+             << endl;
     }
-
 };
