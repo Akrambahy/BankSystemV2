@@ -7,29 +7,29 @@ This project simulates a real-world bank system that handles **clients, users, t
 
 ##  Features
 
-### 👥 Clients Management
+### Clients Management
 - Add, update, delete, and list clients  
 - Search for clients by account number  
 - View total balances  
 - Deposit, withdraw, and transfer money between clients  
 
-### 🔐 User Management
+### User Management
 - Create, update, delete, and find users  
 - Assign permissions to each user  
 - Manage user login and access control  
 
-### 💸 Transactions
+### Transactions
 - Deposit and withdraw system  
 - Transfer between accounts  
 - Transaction history logs  
 
-### 📜 System Logs
+### System Logs
 - Record every login session  
 - Track all money transfers and system actions  
 
 ---
 
-## 🧱 Project Architecture
+## Project Architecture
 
 The project follows a **3-Layer OOP Architecture**:
 
@@ -63,20 +63,20 @@ BankSystemOOP/
 
 ---
 
-## 🎬 Demo
+## Demo
 
-Here are some screenshots that showcase the main features of the project 👇
+Here are some screenshots that showcase the main features of the project 
 
-| 🔐 Login | 🏠 Main Menu | 👥 Client List |
+| Login | Main Menu | Client List |
 |:---------:|:-------------:|:---------------:|
 | ![Login](Demo/Login.png) | ![Main Menu](Demo/MainMenu.png) | ![Client List](Demo/ClientsList.png) |
 
-| 💰 Transaction Menu | 👨‍💼 Manage Users | 🧾 Register Log |
+| Transaction Menu | Manage Users | Register Log |
 |:--------------------:|:----------------:|:----------------:|
 | ![Transaction Menu](Demo/TransactionMenu.png) | ![Manage Users](Demo/ManageUsersMenu.png) | ![Register Log](Demo/RegisterLog.png) |
 
 ---
-## ⚙️ Technologies Used
+## Technologies Used
 
 | Component | Technology |
 |------------|-------------|
@@ -88,7 +88,7 @@ Here are some screenshots that showcase the main features of the project 👇
 
 ---
 
-## 🧩 Core Classes
+## Core Classes
 
 | Class | Responsibility |
 |--------|----------------|
@@ -103,7 +103,7 @@ Here are some screenshots that showcase the main features of the project 👇
 
 ---
 
-## 🧠 Concepts Demonstrated
+## Concepts Demonstrated
 
 - Encapsulation & Data Hiding  
 - Inheritance & Polymorphism  
